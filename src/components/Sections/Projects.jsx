@@ -1,7 +1,9 @@
-import { projects } from '../../data/projects';
+import { useData } from '../../contexts/DataContext';
 import styles from './Projects.module.css';
 
 export default function Projects() {
+  const { projects } = useData();
+
   return (
     <section id="projects" className={styles.projects}>
       <div className={styles.container}>

@@ -1,15 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useData } from '../../contexts/DataContext';
 import styles from './Hero.module.css';
 import PixelButton from '../UI/PixelButton';
 
-const titles = [
-  'ML Engineer',
-  'NLP Researcher',
-  'Full Stack Developer',
-  'Georgia Tech CS'
-];
-
 export default function Hero() {
+  const { profile } = useData();
+  const titles = profile.titles || ['Developer'];
+
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -34,7 +31,7 @@ export default function Hero() {
     }, isDeleting ? 50 : 100);
 
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, titleIndex]);
+  }, [displayText, isDeleting, titleIndex, titles]);
 
   return (
     <section id="home" className={styles.hero}>
@@ -46,7 +43,7 @@ export default function Hero() {
         </div>
 
         <h1 className={styles.name}>
-          Adi Krish
+          {profile.name}
         </h1>
 
         <div className={styles.titleWrapper}>
@@ -56,8 +53,7 @@ export default function Hero() {
         </div>
 
         <p className={styles.description}>
-          CS @ Georgia Tech | Meta ML Intern | Building AI systems
-          that generate real-world impact
+          {profile.tagline}
         </p>
 
         <div className={styles.buttons}>

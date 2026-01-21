@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useData } from '../../contexts/DataContext';
 import styles from './Navbar.module.css';
 
 const navItems = [
@@ -10,8 +11,11 @@ const navItems = [
 ];
 
 export default function Navbar({ onArcadeClick, arcadeUnlocked }) {
+  const { profile } = useData();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const initials = profile.name?.split(' ').map(n => n[0]).join('') || 'AK';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,7 +30,7 @@ export default function Navbar({ onArcadeClick, arcadeUnlocked }) {
       <div className={styles.container}>
         <a href="#home" className={styles.logo}>
           <span className={styles.bracket}>[</span>
-          <span className={styles.logoText}>AK</span>
+          <span className={styles.logoText}>{initials}</span>
           <span className={styles.bracket}>]</span>
         </a>
 

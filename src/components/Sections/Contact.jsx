@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useData } from '../../contexts/DataContext';
 import styles from './Contact.module.css';
 import PixelButton from '../UI/PixelButton';
 
 export default function Contact() {
+  const { profile } = useData();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -133,16 +135,16 @@ export default function Contact() {
         <div className={styles.socialLinks}>
           <span className={styles.socialLabel}>FIND ME AT:</span>
           <div className={styles.links}>
-            <a href="https://github.com/RudimentaryChef" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
               [GitHub]
             </a>
-            <a href="https://linkedin.com/in/adikrish1" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
               [LinkedIn]
             </a>
-            <a href="tel:678-599-8118" className={styles.socialLink}>
+            <a href={`tel:${profile.phone}`} className={styles.socialLink}>
               [Phone]
             </a>
-            <a href="mailto:adikrish6824@gmail.com" className={styles.socialLink}>
+            <a href={`mailto:${profile.email}`} className={styles.socialLink}>
               [Email]
             </a>
           </div>

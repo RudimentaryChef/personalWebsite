@@ -1,8 +1,10 @@
-import { experience } from '../../data/experience';
+import { useData } from '../../contexts/DataContext';
 import styles from './Experience.module.css';
 import PixelCard from '../UI/PixelCard';
 
 export default function Experience() {
+  const { experience } = useData();
+
   return (
     <section id="experience" className={styles.experience}>
       <div className={styles.container}>

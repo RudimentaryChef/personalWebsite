@@ -1,24 +1,16 @@
 import { useState } from 'react';
+import { useData } from '../../contexts/DataContext';
 import styles from './About.module.css';
 import PixelCard from '../UI/PixelCard';
 
-const stats = [
-  { name: 'Machine Learning', level: 95, color: '#00ff00' },
-  { name: 'NLP', level: 92, color: '#4ecdc4' },
-  { name: 'Backend', level: 88, color: '#ffe66d' },
-  { name: 'Data Science', level: 90, color: '#ff6b6b' },
-  { name: 'Research', level: 94, color: '#6b9eff' }
-];
-
-const skills = {
-  languages: ['Python', 'Java', 'C++', 'SQL', 'JavaScript', 'TypeScript', 'Kotlin'],
-  ml: ['PyTorch', 'TensorFlow', 'BERT', 'Keras', 'Stable Baselines', 'OpenAI Gym'],
-  backend: ['FastAPI', 'Flask', 'MySQL', 'MongoDB', 'Cloud Run', 'Docker'],
-  tools: ['Git', 'Slurm', 'Google Cloud', 'Tableau', 'Pandas', 'React']
-};
-
 export default function About() {
-  const [activeTab, setActiveTab] = useState('languages');
+  const { profile } = useData();
+  const stats = profile.stats || [];
+  const skills = profile.skills || {};
+
+  const [activeTab, setActiveTab] = useState(Object.keys(skills)[0] || 'languages');
+
+  const initials = profile.name?.split(' ').map(n => n[0]).join('') || 'AK';
 
   return (
     <section id="about" className={styles.about}>
@@ -33,12 +25,12 @@ export default function About() {
           <PixelCard className={styles.characterCard}>
             <div className={styles.portrait}>
               <div className={styles.pixelAvatar}>
-                <span className={styles.avatarText}>AK</span>
+                <span className={styles.avatarText}>{initials}</span>
               </div>
             </div>
 
             <div className={styles.info}>
-              <h3 className={styles.characterName}>Adi Krish</h3>
+              <h3 className={styles.characterName}>{profile.name}</h3>
               <p className={styles.characterClass}>LVL 99 ML Engineer</p>
               <div className={styles.statusBars}>
                 <div className={styles.statusBar}>
@@ -70,10 +62,7 @@ export default function About() {
             <PixelCard className={styles.bioCard}>
               <h4 className={styles.bioTitle}>&gt; BIO</h4>
               <p className={styles.bioText}>
-                CS student at Georgia Tech with a 4.0 GPA, passionate about
-                machine learning and NLP. Meta ML intern who generated $5M/year
-                in additional revenue. Recipient of the President's Undergraduate
-                Research Award and Fusen Fellowship ($150K investment).
+                {profile.bio}
               </p>
             </PixelCard>
 
@@ -111,7 +100,7 @@ export default function About() {
             ))}
           </div>
           <div className={styles.skillGrid}>
-            {skills[activeTab].map((skill, index) => (
+            {(skills[activeTab] || []).map((skill, index) => (
               <div
                 key={skill}
                 className={styles.skillItem}
