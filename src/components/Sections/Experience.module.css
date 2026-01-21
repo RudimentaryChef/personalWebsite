@@ -1,0 +1,271 @@
+.experience {
+  min-height: 100vh;
+  padding: var(--space-xxl) var(--space-lg);
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sectionTitle {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  color: var(--color-highlight);
+  text-align: center;
+  margin-bottom: var(--space-xxl);
+}
+
+.titleBracket {
+  color: var(--color-gray);
+}
+
+.timeline {
+  position: relative;
+  padding: 0 var(--space-xl);
+}
+
+.timelineLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 60px;
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary),
+    var(--color-accent),
+    var(--color-highlight),
+    var(--color-secondary)
+  );
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+.timelineItem {
+  position: relative;
+  width: 45%;
+  margin-bottom: var(--space-xl);
+}
+
+.timelineItem.left {
+  margin-right: auto;
+  padding-right: var(--space-xl);
+}
+
+.timelineItem.right {
+  margin-left: auto;
+  padding-left: var(--space-xl);
+}
+
+.levelBadge {
+  position: absolute;
+  top: var(--space-md);
+  width: 80px;
+  height: 32px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.timelineItem.left .levelBadge {
+  right: calc(-40px - 2%);
+}
+
+.timelineItem.right .levelBadge {
+  left: calc(-40px - 2%);
+}
+
+.levelText {
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  color: var(--color-primary);
+  text-shadow: var(--glow-green);
+}
+
+.jobCard {
+  padding: var(--space-lg);
+}
+
+.jobHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.period {
+  font-family: var(--font-terminal);
+  font-size: 0.875rem;
+  color: var(--color-gray);
+}
+
+.status {
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid;
+}
+
+.timelineItem:first-child .status {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.timelineItem:not(:first-child) .status {
+  color: var(--color-gray);
+  border-color: var(--color-gray);
+}
+
+.jobTitle {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.company {
+  font-family: var(--font-terminal);
+  font-size: 1.125rem;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.description {
+  font-family: var(--font-terminal);
+  font-size: 1rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.achievements {
+  margin-bottom: var(--space-md);
+}
+
+.achievementsLabel {
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  color: var(--color-highlight);
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.achievementsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.achievement {
+  font-family: var(--font-terminal);
+  font-size: 0.875rem;
+  color: var(--color-white);
+  padding: var(--space-xs) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.star {
+  color: var(--color-highlight);
+  font-size: 0.75rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.skillTag {
+  font-family: var(--font-terminal);
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid var(--color-secondary);
+  padding: 2px var(--space-sm);
+}
+
+.startPoint {
+  text-align: center;
+  margin-top: var(--space-lg);
+}
+
+.startText {
+  font-family: var(--font-pixel);
+  font-size: 0.625rem;
+  color: var(--color-secondary);
+  padding: var(--space-sm) var(--space-md);
+  border: 3px solid var(--color-secondary);
+  background: var(--color-bg);
+  display: inline-block;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--color-primary);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--color-primary);
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline {
+    padding: 0;
+    padding-left: var(--space-xl);
+  }
+
+  .timelineLine {
+    left: 0;
+    transform: none;
+  }
+
+  .timelineItem {
+    width: 100%;
+    padding-left: var(--space-xl);
+    padding-right: 0;
+  }
+
+  .timelineItem.left,
+  .timelineItem.right {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--space-xl);
+    padding-right: 0;
+  }
+
+  .levelBadge {
+    left: calc(-40px + var(--space-xs)) !important;
+    right: auto !important;
+    width: 60px;
+    height: 28px;
+  }
+
+  .levelText {
+    font-size: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionTitle {
+    font-size: 1rem;
+  }
+
+  .jobTitle {
+    font-size: 0.625rem;
+  }
+
+  .levelBadge {
+    width: 50px;
+    height: 24px;
+  }
+}

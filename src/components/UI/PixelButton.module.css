@@ -1,0 +1,136 @@
+.button {
+  font-family: var(--font-pixel);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  text-transform: uppercase;
+  transition: var(--transition-fast);
+  background: none;
+  padding: 0;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.text {
+  display: block;
+  padding: var(--space-md) var(--space-lg);
+  position: relative;
+  z-index: 1;
+  border: 4px solid;
+  transition: var(--transition-fast);
+}
+
+.shadow {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: -4px;
+  bottom: -4px;
+  z-index: 0;
+}
+
+.button:hover:not(:disabled) .text {
+  transform: translate(2px, 2px);
+}
+
+.button:hover:not(:disabled) .shadow {
+  transform: translate(-2px, -2px);
+}
+
+.button:active:not(:disabled) .text {
+  transform: translate(4px, 4px);
+}
+
+.button:active:not(:disabled) .shadow {
+  opacity: 0;
+}
+
+/* Variants */
+.primary .text {
+  background: var(--color-bg);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.primary .shadow {
+  background: var(--color-primary-dim);
+}
+
+.primary:hover:not(:disabled) .text {
+  box-shadow: var(--glow-green);
+}
+
+.secondary .text {
+  background: var(--color-bg);
+  color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.secondary .shadow {
+  background: #aa4545;
+}
+
+.secondary:hover:not(:disabled) .text {
+  box-shadow: var(--glow-red);
+}
+
+.accent .text {
+  background: var(--color-bg);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.accent .shadow {
+  background: #358a84;
+}
+
+.accent:hover:not(:disabled) .text {
+  box-shadow: var(--glow-cyan);
+}
+
+.highlight .text {
+  background: var(--color-bg);
+  color: var(--color-highlight);
+  border-color: var(--color-highlight);
+}
+
+.highlight .shadow {
+  background: #aa9944;
+}
+
+.highlight:hover:not(:disabled) .text {
+  box-shadow: var(--glow-yellow);
+}
+
+/* Sizes */
+.small .text {
+  font-size: 0.5rem;
+  padding: var(--space-sm) var(--space-md);
+  border-width: 2px;
+}
+
+.small .shadow {
+  top: 2px;
+  left: 2px;
+  right: -2px;
+  bottom: -2px;
+}
+
+.medium .text {
+  font-size: 0.625rem;
+}
+
+.large .text {
+  font-size: 0.75rem;
+  padding: var(--space-lg) var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .large .text {
+    font-size: 0.625rem;
+    padding: var(--space-md) var(--space-lg);
+  }
+}

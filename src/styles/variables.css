@@ -1,0 +1,49 @@
+:root {
+  /* Color Palette - Classic 8-bit inspired */
+  --color-bg: #0f0f23;
+  --color-bg-light: #1a1a2e;
+  --color-bg-lighter: #252542;
+
+  --color-primary: #00ff00;
+  --color-primary-dim: #00aa00;
+  --color-secondary: #ff6b6b;
+  --color-accent: #4ecdc4;
+  --color-highlight: #ffe66d;
+  --color-white: #f0f0f0;
+  --color-gray: #888888;
+
+  /* Neon glow colors */
+  --glow-green: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 40px #00ff00;
+  --glow-red: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b;
+  --glow-cyan: 0 0 10px #4ecdc4, 0 0 20px #4ecdc4;
+  --glow-yellow: 0 0 10px #ffe66d, 0 0 20px #ffe66d;
+
+  /* Typography */
+  --font-pixel: 'Press Start 2P', cursive;
+  --font-terminal: 'VT323', monospace;
+
+  /* Spacing - pixel-perfect multiples of 4 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Pixel border */
+  --pixel-border: 4px solid var(--color-primary);
+  --pixel-border-thin: 2px solid var(--color-primary);
+
+  /* Z-index layers */
+  --z-background: -1;
+  --z-content: 1;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-effects: 300;
+  --z-cursor: 400;
+
+  /* Transitions */
+  --transition-fast: 0.1s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.4s ease;
+}
